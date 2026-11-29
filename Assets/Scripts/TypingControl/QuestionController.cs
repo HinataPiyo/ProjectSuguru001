@@ -1,30 +1,35 @@
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 public class QuestionController : MonoBehaviour
 {
-    [SerializeField] SentenceDataConvert sentenceDataConvert;
+    [Header("問題リスト")]
+    public List<SentenceDataConvert.Entry> Questions => SentenceDataConvert.Questions;
 
-    public List<SentenceDataConvert.Entry> Questions => sentenceDataConvert.Questions;
-    bool isCompleted = false;
+    // Getter
     public bool IsCompleted => isCompleted;
     public string CurrentSentence => currentSentence;
     public string CurrentRuby => currentRuby;
     public event System.Action<string> OnQuestionChanged;
 
+    // 内部状態
+    bool isCompleted = false;
     UIDocument uiDoc;
 
+    VisualElement panel;
     Label sentenceText;
     Label romanizedSentenceText;
 
+    // 現在の問題文とルビ
     string currentSentence = "こんにちはタイピングゲームへ";
     string currentRuby = "こんにちはたいぴんぐげーむへ";
 
-    int maxQuestionCount = 5;
-    int currentQuestionCount = 0;
-    HashSet<string> usedQuestions = new HashSet<string>();
+    static readonly int MaxQuestionCount = 5;   // 最大問題数
+    int currentQuestionCount = 0;       // 現在の問題番号
+    HashSet<string> usedQuestions = new HashSet<string>();      // 使用済み問題
 
     void Awake()
     {
@@ -32,9 +37,9 @@ public class QuestionController : MonoBehaviour
         var r = uiDoc.rootVisualElement;
         sentenceText = r.Q<Label>("sentence-text-value");
         romanizedSentenceText = r.Q<Label>("romanized-sentence-text-value");
+        panel = r.Q<VisualElement>("TypingDisplayView");
 
-        sentenceText.text = "";
-        romanizedSentenceText.text = "";
+        Hide();
     }
 
     public void CompleteQuestion()
@@ -46,13 +51,11 @@ public class QuestionController : MonoBehaviour
     // ローマ字表記の表示を更新するメソッド
     public void SetRomanizedSentenceText(string text) => romanizedSentenceText.text = text;
 
-    void Start() => StartCoroutine(Looping());
-
-    IEnumerator Looping()
+    public IEnumerator ShowQuestions()
     {
-        yield return sentenceDataConvert.LoadCSV();     // CSVの読み込みが完了するまで待機
+        Reset();
 
-        for (int i = 0; i < maxQuestionCount; i++)
+        for (int i = 0; i < MaxQuestionCount; i++)
         {
             currentQuestionCount++;
             isCompleted = false;
@@ -93,11 +96,33 @@ public class QuestionController : MonoBehaviour
             // 入力が完了したら次の問題へ
 
             // 最大問題数に達したらループを終了
-            if(currentQuestionCount >= maxQuestionCount)
+            if(currentQuestionCount >= MaxQuestionCount)
             {
+                Hide();
                 Debug.Log("All questions completed!");
                 break;
             }
         }
+    }
+
+    public void Show()
+    {
+        panel.style.display = DisplayStyle.Flex;
+    }
+
+    public void Hide()
+    {
+        panel.style.display = DisplayStyle.None;
+        Reset();
+    }
+
+    void Reset()
+    {
+        sentenceText.text = "";
+        romanizedSentenceText.text = "";
+        currentSentence = "";
+        currentRuby = "";
+        currentQuestionCount = 0;
+        usedQuestions.Clear();
     }
 }

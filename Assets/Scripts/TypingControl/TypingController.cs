@@ -15,6 +15,7 @@ public class TypingController : MonoBehaviour
     readonly List<string> rubyUnits = new List<string>();
 
     [SerializeField] QuestionController questionController;
+    [SerializeField] StageController stage;
 
     void OnEnable()
     {
@@ -74,14 +75,21 @@ public class TypingController : MonoBehaviour
 
         bool isCorrect = TryConsumeRomanInput(normalizedKey);
 
-        if (!isCorrect) return;
+        // 間違ってたらここで止まる
+        if (!isCorrect) 
+        {
+            stage.TypingFail();
+            return;
+        }
 
         inputKey += normalizedKey;
         UpdateInputText();
 
+        // 正解なら進める
         if (currentKanaIndex >= rubyUnits.Count)
         {
             questionController.CompleteQuestion();
+            stage.TypingSuccess();
         }
     }
 

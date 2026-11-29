@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class SentenceDataConvert : MonoBehaviour
+public static class SentenceDataConvert
 {
     [System.Serializable]
     public class Entry
@@ -11,11 +11,11 @@ public class SentenceDataConvert : MonoBehaviour
         public string ruby;
     }
 
-    List<Entry> entries = new List<Entry>();
+    static List<Entry> entries = new List<Entry>();
 
-    public List<Entry> Questions => entries;
+    public static List<Entry> Questions => entries;
 
-    public IEnumerator LoadCSV()
+    public static IEnumerator LoadCSV()
     {
         TextAsset csvFile = Resources.Load<TextAsset>("Sentence/000_Test_Sentence");
 
