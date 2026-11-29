@@ -51,15 +51,9 @@ public class QuestionController : MonoBehaviour
     // ローマ字表記の表示を更新するメソッド
     public void SetRomanizedSentenceText(string text) => romanizedSentenceText.text = text;
 
-    void Start()
+    public IEnumerator ShowQuestions()
     {
-        Show();
-        StartCoroutine(Looping());
-    }
-
-    IEnumerator Looping()
-    {
-        yield return SentenceDataConvert.LoadCSV();     // CSVの読み込みが完了するまで待機
+        Reset();
 
         for (int i = 0; i < MaxQuestionCount; i++)
         {
@@ -111,13 +105,12 @@ public class QuestionController : MonoBehaviour
         }
     }
 
-    void Show()
+    public void Show()
     {
-        Reset();
         panel.style.display = DisplayStyle.Flex;
     }
 
-    void Hide()
+    public void Hide()
     {
         panel.style.display = DisplayStyle.None;
         Reset();

@@ -5,6 +5,8 @@ public class CharacterBaseControl : MonoBehaviour
     [SerializeField] float health = 100;
     [SerializeField] float attack = 10;
 
+    public bool IsAlive() => health > 0;
+
     /// <summary>
     /// ダメージを受ける処理
     /// </summary>
@@ -14,7 +16,7 @@ public class CharacterBaseControl : MonoBehaviour
     {
         health -= amount;
 
-        Debug.Log("<color=yellow>Damage:</color>" + amount + " health:" + health);
+        Debug.Log($"<color=yellow>({name})Take Damage:</color> {amount} health:{health}");
         if(health <= 0)
         {
             Die();
@@ -28,5 +30,10 @@ public class CharacterBaseControl : MonoBehaviour
     {
         Debug.Log("Character died");
         Destroy(gameObject);
+    }
+
+    public void Attack(CharacterBaseControl target)
+    {
+        target.TakeDamage(attack);
     }
 }
