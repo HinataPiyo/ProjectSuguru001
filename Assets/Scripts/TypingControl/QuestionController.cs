@@ -26,8 +26,6 @@ public class QuestionController : MonoBehaviour
     // 現在の問題文とルビ
     string currentSentence = "こんにちはタイピングゲームへ";
     string currentRuby = "こんにちはたいぴんぐげーむへ";
-
-    static readonly int MaxQuestionCount = 5;   // 最大問題数
     int currentQuestionCount = 0;       // 現在の問題番号
     HashSet<string> usedQuestions = new HashSet<string>();      // 使用済み問題
 
@@ -55,7 +53,7 @@ public class QuestionController : MonoBehaviour
     {
         Reset();
 
-        for (int i = 0; i < MaxQuestionCount; i++)
+        for (int i = 0; i < Questions.Count; i++)
         {
             currentQuestionCount++;
             isCompleted = false;
@@ -96,7 +94,7 @@ public class QuestionController : MonoBehaviour
             // 入力が完了したら次の問題へ
 
             // 最大問題数に達したらループを終了
-            if(currentQuestionCount >= MaxQuestionCount)
+            if(currentQuestionCount >= Questions.Count)
             {
                 Hide();
                 Debug.Log("All questions completed!");
