@@ -4,9 +4,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// プレイヤーの体力（正気度）を表示するUI
+/// 体力を表示するUI
 /// </summary>
-public class PlayerIndicator : MonoBehaviour
+public class CharacterBaseIndicator : MonoBehaviour
 {
     [SerializeField] Slider healthSlider;
     [SerializeField] TextMeshProUGUI healthText;

@@ -2,10 +2,19 @@ using UnityEngine;
 
 public class CharacterBaseControl : MonoBehaviour
 {
+    [SerializeField] CharacterBaseIndicator indicator;
     [SerializeField] protected float health = 100;
     [SerializeField] float attack = 10;
 
     public bool IsAlive() => health > 0;
+
+    void Start()
+    {
+        indicator.Initialize(health);
+        Initialize();
+    }
+
+    protected virtual void Initialize() { }
 
     /// <summary>
     /// ダメージを受ける処理
@@ -30,7 +39,7 @@ public class CharacterBaseControl : MonoBehaviour
     /// <summary>
     /// 実際の体力の数値が変化した後に呼ばれる処理
     /// </summary>
-    protected virtual void UpdateHealthUI() { }
+    protected virtual void UpdateHealthUI() { indicator.UpdateHealth(health); }
     
     protected virtual void Die()
     {
