@@ -314,6 +314,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   health: 100
   attack: 10
+  indicator: {fileID: 1968974183}
 --- !u!1 &342922716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1596,6 +1597,7 @@ GameObject:
   - component: {fileID: 1968974180}
   - component: {fileID: 1968974182}
   - component: {fileID: 1968974181}
+  - component: {fileID: 1968974183}
   m_Layer: 5
   m_Name: PlayerIndicator
   m_TagString: Untagged
@@ -1663,6 +1665,21 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1968974179}
   m_CullTransparentMesh: 1
+--- !u!114 &1968974183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1968974179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48951a866e5e7514984086ac564b0d1a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerIndicator
+  healthSlider: {fileID: 690483382}
+  healthText: {fileID: 552311129}
+  updateSpeed: 1
 --- !u!1 &2061151513
 GameObject:
   m_ObjectHideFlags: 0
@@ -1797,10 +1814,10 @@ SceneRoots:
   - {fileID: 1453990890}
   - {fileID: 1419605168}
   - {fileID: 342922717}
+  - {fileID: 1951956598}
   - {fileID: 195025599}
   - {fileID: 926171141}
   - {fileID: 1381316123}
   - {fileID: 317207992}
   - {fileID: 208856135}
   - {fileID: 535985269}
-  - {fileID: 1951956598}
